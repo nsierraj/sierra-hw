@@ -74,4 +74,4 @@ For example: `prod/2026-04-15-b0b8089`
 
 If a tag with that exact name already exists (multiple deploys same day), append a sequence number: `prod/2026-04-15-b0b8089-2`
 
-Report the tag name. Do NOT push the tag automatically — that happens when the user runs `/push` (which uses `--follow-tags`).
+Report the tag name. Do NOT push the tag automatically — that happens when the user runs `/push` (which pushes tags with `--follow-tags` when there are changes to commit, or pushes only the unpushed tags when there are none).
