@@ -58,3 +58,11 @@ This repo includes Claude Code skills from [ServiceNow-SDK-CC-Starter](https://g
 | `/teams-issue-summary <range>` | Produces a Teams-ready markdown table for a range of issues |
 
 Project conventions for Claude Code are in [CLAUDE.md](CLAUDE.md). Release notes are in [RELEASES.md](RELEASES.md).
+
+## References
+
+- [ServiceNow SDK documentation](https://www.servicenow.com/docs/r/application-development/servicenow-sdk/servicenow-sdk-landing.html)
+- [Build Anywhere, Run on ServiceNow: Deploying from External IDEs](https://www.servicenow.com/community/product-launch-blogs/build-anywhere-run-on-servicenow-deploying-from-external-ides/ba-p/3522466)
+- [Building ServiceNow Apps via Claude Code and the ServiceNow SDK](https://www.servicenow.com/community/developer-advocate-blog/building-servicenow-apps-via-claude-code-and-the-servicenow-sdk/ba-p/3525677)
+- [What's New in Now Assist for Creator: Australia Early Access](https://www.servicenow.com/community/servicenow-otto-for-creator/what-s-new-in-now-assist-for-creator-australia-early-access/ta-p/3506210)
+- [More Calls, More Builds: The #BuildMoreWithBuildAgent Challenge](https://www.servicenow.com/community/developer-advocate-blog/more-calls-more-builds-the-buildmorewithbuildagent-challenge-is/ba-p/3525083)
