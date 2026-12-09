@@ -52,12 +52,16 @@ This repo includes Claude Code skills from [ServiceNow-SDK-CC-Starter](https://g
 | `/find-issues` | Audits the codebase and files selected findings as GitHub issues |
 | `/issue-interview` | Turns an issue into a spec through Q&A and labels it `ready` |
 | `/git-issues-start` | Implements `ready` issues in isolated worktrees and leaves changes uncommitted for review |
-| `/git-issues-end` | Commits with `Closes #N`, pushes and removes the worktrees |
+| `/git-issues-end` | Commits each issue on a feature branch, opens a PR that closes the issues when merged, and removes the worktrees |
 | `/deploy [dev\|uat\|prod]` | Builds and installs to an instance. Only `dev` is configured; it uses the `snkb-pdi` auth alias |
-| `/push` | Stages, commits and pushes everything |
+| `/push` | Commits everything on a feature branch, pushes it and opens a PR |
 | `/teams-issue-summary <range>` | Produces a Teams-ready markdown table for a range of issues |
 
 Project conventions for Claude Code are in [CLAUDE.md](CLAUDE.md). Release notes are in [RELEASES.md](RELEASES.md).
+
+## Contributing
+
+`main` is protected: every change goes on its own branch and merges through a pull request. Direct pushes and force-pushes to `main` are blocked for everyone. No approvals are required, so you can merge your own PR.
 
 ## References
 

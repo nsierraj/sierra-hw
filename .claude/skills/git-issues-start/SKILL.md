@@ -4,7 +4,7 @@ description: Fetch `ready`-labeled GitHub issues, analyze complexity, and implem
 user-invocable: true
 ---
 
-Fetch open GitHub issues labeled `ready` and work through them using worktree-isolated agents, then merge all changes back into main for immediate deployment.
+Fetch open GitHub issues labeled `ready` and work through them using worktree-isolated agents, then gather all changes into the main working tree, uncommitted, for review.
 
 Arguments: $ARGUMENTS (optional — space- or comma-separated issue numbers to limit scope, e.g. "3 7 12". Explicit numbers bypass the `ready` label requirement.)
 
@@ -156,7 +156,7 @@ Next steps:
 1. Review the uncommitted diff (`git status`, `git diff`) to validate each change
 2. Optionally run `/deploy` against `dev` to smoke-test on an instance
 3. If something is wrong, edit files directly or discard pieces with `git checkout -- <file>`; re-run `/git-issues-start <number>` for a specific issue if you want to redo it
-4. When satisfied, run `/git-issues-end` — it will create issue-referencing commits, push, auto-close issues via `Closes #N`, and remove the worktrees
+4. When satisfied, run `/git-issues-end` — it will create issue-referencing commits on a feature branch, push it, open a pull request that closes the issues via `Closes #N` when merged, and remove the worktrees
 
 ## Rules
 - Do NOT ask for approval or confirmation at any point — just do the work
