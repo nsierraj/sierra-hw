@@ -10,12 +10,23 @@ Arguments: $ARGUMENTS (optional — target environment: `dev`, `uat`, or `prod`.
 
 ## Step 1: Resolve target
 
-Parse $ARGUMENTS to determine the deployment target. Map each target to the credential alias and instance URL configured for this project (see `.snc/config.json` or equivalent — update the mapping below once per project):
+Parse $ARGUMENTS to determine the deployment target. Map each target to its `now-sdk` auth alias (update this mapping when a target is configured). Do not write instance URLs into this file; the URL is looked up at runtime below.
 
-- If empty or `dev` → alias = `dev`, instance = `<dev-instance>`
-- If `uat` → alias = `uat`, instance = `<uat-instance>`
-- If `prod` → alias = `prod`, instance = `<prod-instance>`
+- If empty or `dev` → alias = `snkb-pdi`
+- If `uat` → not configured
+- If `prod` → not configured
 - If anything else → stop and report: "Unknown target '$ARGUMENTS'. Use: dev, uat, or prod."
+
+If the target is not configured, stop before building and report: "Target '<target>' is not configured. Add an instance with `npx now-sdk auth --add <url> --type basic|oauth --alias <alias>` and map it in `.claude/skills/deploy/SKILL.md`."
+
+Look up the instance URL for the resolved alias by running:
+```
+npx now-sdk auth --list
+```
+
+The output lists one block per saved credential. Each block starts with a header line of the form `[<alias>]` (prefixed with `*` when it is the default), followed by indented `key = value` lines such as `host`, `type`, `username`, and `default`. Find the block whose header alias exactly matches the resolved alias and use its `host` value as the instance URL. Do not echo the username.
+
+If no block matches the resolved alias, stop before building and report: "Auth alias '<alias>' was not found in `now-sdk auth --list`. Add it with `npx now-sdk auth --add <url> --type basic|oauth --alias <alias>`."
 
 Report: "Deploying to **<environment>** (<instance URL>)"
 
@@ -34,7 +45,7 @@ If the build fails, stop and report the error. Do not proceed to deploy.
 
 If the target is `prod`, warn the user:
 
-> **Production deployment.** This will update the live instance at <prod-instance>. Proceed?
+> **Production deployment.** This will update the live instance at <instance URL>. Proceed?
 
 Wait for confirmation before continuing. If the user declines, stop.
 
