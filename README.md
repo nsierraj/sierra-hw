@@ -66,3 +66,4 @@ Project conventions for Claude Code are in [CLAUDE.md](CLAUDE.md). Release notes
 - [Building ServiceNow Apps via Claude Code and the ServiceNow SDK](https://www.servicenow.com/community/developer-advocate-blog/building-servicenow-apps-via-claude-code-and-the-servicenow-sdk/ba-p/3525677)
 - [What's New in Now Assist for Creator: Australia Early Access](https://www.servicenow.com/community/servicenow-otto-for-creator/what-s-new-in-now-assist-for-creator-australia-early-access/ta-p/3506210)
 - [More Calls, More Builds: The #BuildMoreWithBuildAgent Challenge](https://www.servicenow.com/community/developer-advocate-blog/more-calls-more-builds-the-buildmorewithbuildagent-challenge-is/ba-p/3525083)
+- [ServiceNow SDK: Claude Code Starter](https://github.com/ServiceNowDevProgram/ServiceNow-SDK-CC-Starter): source of the skills in `.claude/skills/`
