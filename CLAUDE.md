@@ -55,3 +55,4 @@ Editor: `.vscode/extensions.json` recommends `servicenow.fluent-language-extensi
 - Use `$override` only for columns the typed API doesn't model. Keys are database column names, and `sys_id`, `sys_scope`, `sys_update_name`, and `sys_domainpath` are build-managed and can't be set.
 - Demo data goes in `Record()` with `$meta: { installMethod: 'demo' }`.
 - Records in both `src/fluent` and `metadata/` XML use the XML version on build. Remove converted XML after `transform`.
+- **`main` is protected.** A GitHub ruleset with no bypass requires a pull request for every change (0 approvals) and blocks force-pushes and deletion. Put every change on its own kebab-case branch, push it, and open a PR with `gh pr create`. Never push to `main`. Merge a PR only when the user explicitly asks, with `gh pr merge --squash --delete-branch`.
