@@ -68,7 +68,7 @@ Outbound HTTP logging on the instance can record the FMCSA request URL, which co
 node --import ./test/resolve-ts.mjs --test test/*.test.ts
 ```
 
-They cover the platform-free logic in `src/server/domain/` and `src/client/utils/` and need Node 22.15 or later.
+They cover the platform-free logic in `src/server/domain/` and `src/client/utils/` and need Node 22.18 or later.
 
 ## Project layout
 
