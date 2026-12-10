@@ -1,0 +1,58 @@
+import { gs, GlideRecord } from '@servicenow/glide'
+import { density, suggestClass, totals } from '../domain/freight'
+import { logEvent } from '../services/audit'
+import { getBol, LINE, loadClasses, loadLines, text, toLine } from '../services/records'
+
+/** True when every BOL this line belongs to (now or before) is still a draft. */
+function parentsAreDraft(current: any, previous: any): boolean {
+    const ids = [text(current, 'bol')]
+    if (previous) ids.push(text(previous, 'bol'))
+    return ids.every((id) => {
+        const bol = getBol(id)
+        return !bol || text(bol, 'status') === 'draft'
+    })
+}
+
+function abort(current: any): void {
+    gs.addErrorMessage('Line items of a finalized or voided BOL cannot be changed.')
+    current.setAbortAction(true)
+}
+
+function nextLineNumber(bolId: string): number {
+    const gr: any = new GlideRecord(LINE)
+    gr.addQuery('bol', bolId)
+    gr.orderByDesc('line_no')
+    gr.setLimit(1)
+    gr.query()
+    return gr.next() ? Number(text(gr, 'line_no') || 0) + 1 : 1
+}
+
+/** before insert/update: lock, number the line, and derive density and suggested class. */
+export function prepareLine(current: any, previous: any): void {
+    const isNew = current.isNewRecord()
+    if (!parentsAreDraft(current, isNew ? null : previous)) return abort(current)
+    if (!text(current, 'line_no')) current.setValue('line_no', nextLineNumber(text(current, 'bol')))
+
+    const value = density(toLine(current))
+    current.setValue('density', value === null ? '' : value)
+    current.setValue('suggested_class', suggestClass(value, loadClasses()) || '')
+}
+
+export function guardLineDelete(current: any): void {
+    if (!parentsAreDraft(current, null)) abort(current)
+}
+
+/** after insert/update/delete: totals, stale validation and the audit trail follow the lines. */
+export function afterLineChange(current: any): void {
+    const bol = getBol(text(current, 'bol'))
+    if (!bol || text(bol, 'status') !== 'draft') return
+
+    const sum = totals(loadLines(String(bol.getUniqueValue())))
+    bol.setValue('total_handling_units', sum.handlingUnits)
+    bol.setValue('total_packages', sum.packages)
+    bol.setValue('total_weight', sum.weight)
+    bol.setValue('validation_status', 'not_run')
+    bol.setValue('validation_checked_at', '')
+    bol.update()
+    logEvent(bol, 'edited', `Line ${text(current, 'line_no')} ${String(current.operation() || 'changed')}`)
+}

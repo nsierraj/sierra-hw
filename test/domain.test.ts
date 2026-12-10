@@ -5,6 +5,8 @@ import { carrierFindings, summarize, validateBol } from '../src/server/domain/ru
 import { interpretCarrierResponse } from '../src/server/domain/fmcsa'
 import { barcodeHtml, code128Values, code128Widths } from '../src/server/domain/code128'
 import { renderBolHtml } from '../src/server/domain/bol-html'
+import { BUSINESS_FIELDS, updateError } from '../src/server/domain/policy'
+import { carriersWithIssues, weeklyCounts } from '../src/server/domain/dashboard'
 import type { Bol, ClassBand, Line, Party } from '../src/server/domain/types'
 
 const classes: ClassBand[] = [
@@ -118,4 +120,40 @@ test('PDF HTML escapes user text and shows the stamp', () => {
     assert.ok(html.includes('&lt;script&gt;'))
     assert.ok(html.includes('VOID — wrong &quot;dock&quot;'))
     assert.ok(!renderBolHtml(bol, [line], '').includes('class="stamp"'))
+})
+
+test('only drafts can be edited; finalized BOLs can only be voided with a reason', () => {
+    assert.equal(updateError('draft', 'draft', ['pro_number'], ''), '')
+    assert.equal(updateError('draft', 'finalized', ['status'], ''), '')
+    assert.notEqual(updateError('draft', 'voided', ['status'], 'x'), '')
+    assert.notEqual(updateError('finalized', 'finalized', ['pro_number'], ''), '')
+    assert.notEqual(updateError('finalized', 'draft', ['status'], ''), '')
+    assert.notEqual(updateError('finalized', 'voided', ['status'], '  '), '')
+    assert.notEqual(updateError('finalized', 'voided', ['status', 'pro_number'], 'x'), '')
+    assert.equal(updateError('finalized', 'voided', ['status', 'void_reason', 'voided_at'], 'wrong dock'), '')
+    assert.notEqual(updateError('voided', 'voided', ['void_reason'], 'new'), '')
+    assert.equal(updateError('voided', 'voided', [], 'x'), '')
+    assert.ok(BUSINESS_FIELDS.includes('bill_to_zip'))
+    assert.equal(new Set(BUSINESS_FIELDS).size, BUSINESS_FIELDS.length)
+})
+
+test('weekly counts use Monday weeks', () => {
+    // 2026-12-10 is a Thursday; its week starts 2026-12-07.
+    const weeks = weeklyCounts(['2026-12-07', '2026-12-10', '2026-12-06', '2020-01-01'], '2026-12-10', 2)
+    assert.deepEqual(weeks, [
+        { weekStart: '2026-11-30', count: 1 },
+        { weekStart: '2026-12-07', count: 2 },
+    ])
+})
+
+test('a later active check clears a carrier issue', () => {
+    const check = (usdot: string, status: string) => ({ usdot, name: usdot, status })
+    const result = carriersWithIssues([
+        check('1', 'active'),
+        check('2', 'unable_to_verify'),
+        check('2', 'out_of_service'),
+        check('1', 'inactive'),
+        check('2', 'out_of_service'),
+    ])
+    assert.deepEqual(result, [{ usdot: '2', name: '2', status: 'out_of_service', bols: 2 }])
 })

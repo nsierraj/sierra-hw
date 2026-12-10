@@ -117,9 +117,65 @@ declare global {
                         table: 'sys_security_acl'
                         id: 'b49f269f2787431f9e2192d697b9cd2a'
                     }
+                    'acl-rest-compliance': {
+                        table: 'sys_security_acl'
+                        id: '1bfeaee716904e0bbc827a2644eb201f'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: '6536eacb9a0946698ebebe8ff0abe183'
+                    }
+                    'br-attachment-guard': {
+                        table: 'sys_script'
+                        id: '2284be38269f4b3bb131ecc93b6126ef'
+                    }
+                    'br-bol-created': {
+                        table: 'sys_script'
+                        id: '3b1aa867a2c84ef490e889dd9888cb30'
+                    }
+                    'br-bol-delete-guard': {
+                        table: 'sys_script'
+                        id: '7e18d49504ba46248ee4d6d304cdc757'
+                    }
+                    'br-bol-edited': {
+                        table: 'sys_script'
+                        id: 'd94a0054bd3f4074b5728d64354e5ed8'
+                    }
+                    'br-bol-update-guard': {
+                        table: 'sys_script'
+                        id: '590a1f50af6f46eeb319aaeb9bcdd88c'
+                    }
+                    'br-event-guard': {
+                        table: 'sys_script'
+                        id: '59ce92a11c2c491abccd09b2f272fccc'
+                    }
+                    'br-line-after': {
+                        table: 'sys_script'
+                        id: '5e291787815748fab5ebb0e29d71506c'
+                    }
+                    'br-line-delete-guard': {
+                        table: 'sys_script'
+                        id: 'defb32acc4eb4ed388d01882149c6147'
+                    }
+                    'br-line-prepare': {
+                        table: 'sys_script'
+                        id: '2fe2933552294fc9a8adac79b7c5edda'
+                    }
+                    'fmcsa-message': {
+                        table: 'sys_rest_message'
+                        id: 'adc022e425aa4317ada3a7c0faaa5fde'
+                    }
+                    'fmcsa-query-webkey': {
+                        table: 'sys_rest_message_fn_param_defs'
+                        id: 'f0bdfb58e77e4a639ff8e07bcbbb21da'
+                    }
+                    'fmcsa-var-dot': {
+                        table: 'sys_rest_message_fn_parameters'
+                        id: '82c07c4b8dfa4bb3a6ede24b067b786c'
+                    }
+                    'fmcsa-var-webkey': {
+                        table: 'sys_rest_message_fn_parameters'
+                        id: 'a92b7eed44994d93a3a22310e75d2fcc'
                     }
                     'frt-class-100': {
                         table: 'x_8897_hello_world_frt_class'
@@ -209,6 +265,54 @@ declare global {
                         table: 'sys_properties'
                         id: '84d7655a80c542ae96d074bb16ee6345'
                     }
+                    'rest-compliance': {
+                        table: 'sys_ws_definition'
+                        id: '971a8405ce8a4b728982a0ae4c99f454'
+                    }
+                    'rest-compliance-v1': {
+                        table: 'sys_ws_version'
+                        id: '5eddc75052884abab3046265837f9bc3'
+                    }
+                    'route-audit': {
+                        table: 'sys_ws_operation'
+                        id: 'f9ce52cf1f694085a21172fd72706c26'
+                    }
+                    'route-dashboard': {
+                        table: 'sys_ws_operation'
+                        id: '69c7a333632c49a9a323943e106cc4f4'
+                    }
+                    'route-detail': {
+                        table: 'sys_ws_operation'
+                        id: 'aeedec74a02e444b885c63fdc3b2d6de'
+                    }
+                    'route-duplicate': {
+                        table: 'sys_ws_operation'
+                        id: '4395646dec6e464494d9d01a91242116'
+                    }
+                    'route-finalize': {
+                        table: 'sys_ws_operation'
+                        id: '59502c306b3743a79ae37810cd854d4c'
+                    }
+                    'route-me': {
+                        table: 'sys_ws_operation'
+                        id: 'e87860ff2d9541d6a1802fdf01f97fc7'
+                    }
+                    'route-pdf': {
+                        table: 'sys_ws_operation'
+                        id: '689e0448a2864de7a67dc53fad99dba3'
+                    }
+                    'route-preview': {
+                        table: 'sys_ws_operation'
+                        id: '397bd9cce20944d0882718e7a8fc9715'
+                    }
+                    'route-validate': {
+                        table: 'sys_ws_operation'
+                        id: '14a051619c50452a8729a41fa744b46a'
+                    }
+                    'route-void': {
+                        table: 'sys_ws_operation'
+                        id: '82d818a0994c4f1bb3c3f520a49f84f3'
+                    }
                     'src_server_domain_bol-html_ts': {
                         table: 'sys_module'
                         id: '9b463a20be8a4e3da9cee642a45b9910'
@@ -216,6 +320,10 @@ declare global {
                     src_server_domain_code128_ts: {
                         table: 'sys_module'
                         id: 'c866ae81a2bf44b5bb1b9c612ca3ca7c'
+                    }
+                    src_server_domain_dashboard_ts: {
+                        table: 'sys_module'
+                        id: '0d9ca657fbaa4f4481c752cca4104d27'
                     }
                     src_server_domain_fmcsa_ts: {
                         table: 'sys_module'
@@ -225,6 +333,10 @@ declare global {
                         table: 'sys_module'
                         id: '658da648c96441b1a05219d7d963247b'
                     }
+                    src_server_domain_policy_ts: {
+                        table: 'sys_module'
+                        id: 'b74121a940d046df9988b04f68b73ee8'
+                    }
                     src_server_domain_rules_ts: {
                         table: 'sys_module'
                         id: '10d809b7cc50450ab299db9d30286e8c'
@@ -232,6 +344,50 @@ declare global {
                     src_server_domain_types_ts: {
                         table: 'sys_module'
                         id: 'f113c97a750d4408b8efdd188f6876ef'
+                    }
+                    src_server_rest_handlers_ts: {
+                        table: 'sys_module'
+                        id: '1a4d95f675cc42cc9a36f4741456bfcf'
+                    }
+                    src_server_rules_bol_ts: {
+                        table: 'sys_module'
+                        id: '52d78d20fb194b7681f92311f268b15f'
+                    }
+                    src_server_rules_lines_ts: {
+                        table: 'sys_module'
+                        id: '2152beb4201842adb6cb89efde20b2f1'
+                    }
+                    src_server_rules_retention_ts: {
+                        table: 'sys_module'
+                        id: '595ce48c3a264de79b14f2526eb21fad'
+                    }
+                    src_server_services_actions_ts: {
+                        table: 'sys_module'
+                        id: '1a9337b2b45f456d9adb66eeb50ecb9e'
+                    }
+                    src_server_services_audit_ts: {
+                        table: 'sys_module'
+                        id: 'fb96d3cbe7a6429cb8dd6468c9c294a0'
+                    }
+                    'src_server_services_fmcsa-client_ts': {
+                        table: 'sys_module'
+                        id: 'cb88c29bcdbf422a932195b6073d2929'
+                    }
+                    src_server_services_pdf_ts: {
+                        table: 'sys_module'
+                        id: 'c2d2287ea906490dba122c29a8b0a1bb'
+                    }
+                    src_server_services_records_ts: {
+                        table: 'sys_module'
+                        id: 'fe939306e87f4578aaaaaba06a7b5105'
+                    }
+                    src_server_services_validate_ts: {
+                        table: 'sys_module'
+                        id: 'ef9c10c080b24d339de51bf53c5d2dcb'
+                    }
+                    src_server_services_views_ts: {
+                        table: 'sys_module'
+                        id: 'c8c46af9a1fa444ea862fdff67c91f53'
                     }
                 }
                 composite: [
@@ -1007,6 +1163,14 @@ declare global {
                                     name: 'x_8897_hello_world.coordinator'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_rest_message_fn'
+                        id: '1f318d75e91c4b789536af19e36725d6'
+                        key: {
+                            rest_message: 'adc022e425aa4317ada3a7c0faaa5fde'
+                            function_name: 'get_carrier'
                         }
                     },
                     {
@@ -3017,6 +3181,19 @@ declare global {
                             }
                             element: 'consignee_city'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '6ed021e172754d3886e4c92912a3c7c2'
+                        key: {
+                            sys_security_acl: '1bfeaee716904e0bbc827a2644eb201f'
+                            sys_user_role: {
+                                id: '1da1d5fedc2c4f33bdfd90006997c080'
+                                key: {
+                                    name: 'x_8897_hello_world.coordinator'
+                                }
+                            }
                         }
                     },
                     {
