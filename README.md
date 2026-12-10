@@ -1,8 +1,17 @@
-# Hello World App
+# Compliance Docs
 
-A ServiceNow scoped application (`x_8897_hello_world`) built with the [ServiceNow Fluent SDK](https://www.npmjs.com/package/@servicenow/sdk). Metadata is written as TypeScript `.now.ts` files and compiled into platform records by `@servicenow/sdk` 4.14.0.
+A ServiceNow app for creating and keeping US truck Bills of Lading (BOLs). It is a learning and portfolio demo: Release 1 of [PRD.md](PRD.md). Validation results are not legal or regulatory advice.
 
-The app is **Compliance Docs**, Release 1 of [PRD.md](PRD.md): US truck Bills of Lading with advisory validation (required fields, freight class, FMCSA carrier authority), a PDF with Code 128 barcodes, a searchable repository, a compliance dashboard and an append-only audit trail. Validation results are not legal or regulatory advice.
+It is a scoped application (`x_8897_hello_world`, still named `Hello World App` on the instance) built with the [ServiceNow Fluent SDK](https://www.npmjs.com/package/@servicenow/sdk) 4.14.0 and a React 18.2 UI page.
+
+## Features
+
+- **BOL entry** on platform record forms, with line items, calculated totals and inline ZIP and USDOT checks.
+- **Advisory validation** on every save: required fields, formats, freight class and a density-based class suggestion. It never blocks saving or finalizing.
+- **Carrier authority check** against FMCSA, switched off by default.
+- **Draft, finalize, void and duplicate**, with a PDF attached to the record and Code 128 barcodes for the BOL and PRO numbers.
+- **Repository** with filters kept in the URL, and a **compliance dashboard**.
+- **Audit trail** of lifecycle events. Finalized and voided BOLs can't be edited or deleted.
 
 ## Prerequisites
 
@@ -36,31 +45,39 @@ Always run `npm run build` and make sure it passes before deploying.
 3. The PDF Generation Utilities plugin (`com.snc.apppdfgenerator`) must be active.
 4. Open **Compliance Docs > Dashboard** in the navigator (page `x_8897_hello_world_compliance.do`).
 
+The three `x_8897_hello_world.fmcsa.*` properties install once, so a later deploy doesn't overwrite them. Change their values on the instance.
+
 Demo data uses fictional companies and USDOT numbers (`999999xx`), and its carrier statuses (including those on the dashboard) are sample values. Demo finalized BOLs have no PDF until you use **Generate PDF**.
 
 ## Demo walkthrough (3 to 5 minutes)
 
-Run it as a coordinator who is not a system admin.
+Run it as a coordinator who is not a system admin (impersonate a user with only that role). Use made-up names, addresses and phone numbers: finalized and voided BOLs stay on the instance.
 
 1. **Dashboard:** counts by status, finalized per week, the out-of-service demo carrier, open findings.
-2. **New BOL:** enter shipper and consignee, give one a four-digit ZIP to show the inline check, enter any USDOT number, and save.
+2. **New BOL:** enter shipper and consignee, give one a four-digit ZIP to show the inline check, enter any USDOT number and a PRO number, and save.
 3. **Add a line:** weight 960 lb, 48 x 40 x 48 in, one pallet, class 85. Validation suggests class 70 from the density.
 4. **Fix and revalidate:** correct the ZIP. The result refreshes after each save.
 5. **Finalize:** the dialog lists any open findings. Download the PDF and scan its barcode.
 6. **Void:** give a reason. The VOID-stamped PDF is added and the original is kept. Then **Duplicate as new draft**.
 7. **Audit:** show the timeline on the BOL, then the global audit log as a compliance admin.
 
-## Checks still to run on an instance
+## Verification status
 
-The build and the local tests don't exercise the platform. After deploying, confirm:
+Checked on a development instance on 2026-12-10:
 
-- Saving a new BOL opens its view, and a new line is attached to that BOL.
-- The PDF renders both barcodes and they scan; the file names end in `.pdf`.
-- Only if the carrier check is turned on: the live FMCSA lookup returns a status for a real USDOT number, run as a coordinator.
-- A finalized BOL, its lines and its PDF can't be edited or deleted; a draft can be deleted.
-- Deploying a second time with demo data installs without errors.
+- Installing, and reinstalling over the demo data.
+- Creating and editing a BOL, adding lines, and validation on save.
+- Draft preview, finalize, void and duplicate.
+- The final PDF's BOL barcode matches the Code 128 pattern.
+- Edits to a finalized BOL, its line and an audit event are refused.
 
-Outbound HTTP logging on the instance can record the FMCSA request URL, which contains the webKey.
+Not yet checked:
+
+- Access rules for a coordinator who is not a system admin.
+- Deleting: a draft can be deleted; a finalized or voided BOL and its PDFs can't.
+- The repository filters and the audit log page.
+- The PRO number barcode, and scanning with a physical scanner.
+- The live FMCSA lookup. If you turn it on, note that FMCSA doesn't document its response layout, and that outbound HTTP logging on the instance can record the request URL, which contains the webKey.
 
 ## Local tests
 
@@ -68,18 +85,24 @@ Outbound HTTP logging on the instance can record the FMCSA request URL, which co
 node --import ./test/resolve-ts.mjs --test test/*.test.ts
 ```
 
-They cover the platform-free logic in `src/server/domain/` and `src/client/utils/` and need Node 22.18 or later.
+They cover the platform-free logic in `src/server/domain/` and `src/client/utils/` and need Node 22.18 or later. There is no `npm test` script.
+
+**Imports between server modules must end in `.ts`** (`from './records.ts'`). The build accepts an import without it, but ServiceNow can't resolve it, so business rules and API calls fail at runtime. One of the tests checks this.
 
 ## Project layout
 
 ```
-src/fluent/                 .now.ts metadata definitions
+PRD.md                        product requirements
+src/fluent/                   .now.ts metadata: tables, roles, ACLs, rules, REST API, page, menu, data
 src/fluent/generated/keys.ts  $id → sys_id registry (generated, committed)
-src/server/                 server-side modules imported by .now.ts files
-src/server/domain/          platform-free rules, barcode and PDF layout
-src/client/                 React UI page
-test/                       local tests for the platform-free logic
-.claude/skills/             Claude Code workflow skills
+src/server/domain/            platform-free rules, barcode and PDF layout
+src/server/services/          validation, FMCSA client, PDF, actions and queries
+src/server/rules/             business rule handlers
+src/server/rest/              scripted REST handlers (/api/x_8897_hello_world/v1/compliance)
+src/client/                   React UI page
+test/                         local tests
+docs/                         implementation plan and SDK quick reference
+.claude/skills/               Claude Code workflow skills
 ```
 
 ## Claude Code workflow
