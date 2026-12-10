@@ -70,11 +70,11 @@ Checked on a development instance on 2026-12-10:
 - Draft preview, finalize, void and duplicate.
 - The final PDF's BOL barcode matches the Code 128 pattern.
 - Edits to a finalized BOL, its line and an audit event are refused.
+- As a user with only the coordinator role: create, edit, finalize and void; deleting a draft works; deleting a voided BOL is refused; the audit log is hidden.
 
 Not yet checked:
 
-- Access rules for a coordinator who is not a system admin.
-- Deleting: a draft can be deleted; a finalized or voided BOL and its PDFs can't.
+- Deleting a PDF from a finalized or voided BOL (it should be refused).
 - The repository filters and the audit log page.
 - The PRO number barcode, and scanning with a physical scanner.
 - The live FMCSA lookup. If you turn it on, note that FMCSA doesn't document its response layout, and that outbound HTTP logging on the instance can record the request URL, which contains the webKey.
