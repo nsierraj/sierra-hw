@@ -13,7 +13,7 @@ Arguments: $ARGUMENTS (optional — target environment: `dev`, `uat`, or `prod`.
 Parse $ARGUMENTS to determine the deployment target. Map each target to its `now-sdk` auth alias (update this mapping when a target is configured). Do not write instance URLs into this file; the URL is looked up at runtime below.
 
 - If empty or `dev` → alias = `snkb-pdi`
-- If `uat` → not configured
+- If `uat` → alias = `uat`
 - If `prod` → not configured
 - If anything else → stop and report: "Unknown target '$ARGUMENTS'. Use: dev, uat, or prod."
 
