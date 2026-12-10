@@ -141,6 +141,10 @@ declare global {
                         table: 'sys_script'
                         id: 'd94a0054bd3f4074b5728d64354e5ed8'
                     }
+                    'br-bol-initialize': {
+                        table: 'sys_script'
+                        id: 'd4b5776f224b42598f901a98957b2beb'
+                    }
                     'br-bol-update-guard': {
                         table: 'sys_script'
                         id: '590a1f50af6f46eeb319aaeb9bcdd88c'

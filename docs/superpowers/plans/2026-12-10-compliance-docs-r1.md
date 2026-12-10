@@ -20,10 +20,10 @@ Fluent metadata in `src/fluent/`; React 18.2 UI Page in `src/client/`.
 
 ## Phases
 - [x] 1. Domain logic and tests (run: `node --import ./test/resolve-ts.mjs --test test/*.test.ts`)
-- [ ] 2. Done: tables, roles, ACLs, forms, properties, freight classes. Left: demo data, menu, client scripts
-- [ ] 3. Services, business rules, FMCSA client, REST API, PDF
-- [ ] 4. UI Page
-- [ ] 5. Docs (README walkthrough, PRD deltas), PR
+- [x] 2. Tables, roles, ACLs, forms, properties, reference and demo data, menu, client scripts
+- [x] 3. Services, business rules, FMCSA client, REST API, PDF
+- [x] 4. UI Page
+- [x] 5. Docs (README walkthrough, PRD deltas), PR
 
 ## Review focus
 1. A carrier response with missing fields must not read as "active".

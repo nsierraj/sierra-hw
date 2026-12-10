@@ -8,7 +8,7 @@ import { buildListQuery } from '../utils/list-query'
 import type { ViewProps } from '../app'
 
 const PAGE = 20
-const HEADINGS = ['BOL', 'PRO', 'Shipper', 'Consignee', 'Carrier', 'Ship date', 'Status', 'Validation', 'Authority']
+const HEADINGS = ['BOL', 'PRO', 'Shipper', 'Consignee', 'Carrier', 'Ship date', 'Status', 'Validation', 'Authority', 'PDF']
 
 export default function BolList({ params, navigate }: ViewProps) {
     const offset = Number(params.offset || 0)
@@ -53,6 +53,13 @@ export default function BolList({ params, navigate }: ViewProps) {
                                             <td><Chip value={row.status.value} /></td>
                                             <td><Chip value={row.validation_status.value} /></td>
                                             <td><Chip value={row.carrier_authority_status.value} /></td>
+                                            <td>
+                                                {data.documents[row.sys_id.value] && (
+                                                    <a className="cd-link" href={`/sys_attachment.do?sys_id=${data.documents[row.sys_id.value]}`}>
+                                                        Download
+                                                    </a>
+                                                )}
+                                            </td>
                                         </tr>
                                     ))}
                                 </tbody>

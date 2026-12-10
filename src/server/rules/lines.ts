@@ -42,17 +42,25 @@ export function guardLineDelete(current: any): void {
     if (!parentsAreDraft(current, null)) abort(current)
 }
 
-/** after insert/update/delete: totals, stale validation and the audit trail follow the lines. */
-export function afterLineChange(current: any): void {
-    const bol = getBol(text(current, 'bol'))
+function rollUp(bolId: string, details: string): void {
+    const bol = getBol(bolId)
     if (!bol || text(bol, 'status') !== 'draft') return
 
-    const sum = totals(loadLines(String(bol.getUniqueValue())))
+    const sum = totals(loadLines(bolId))
     bol.setValue('total_handling_units', sum.handlingUnits)
     bol.setValue('total_packages', sum.packages)
     bol.setValue('total_weight', sum.weight)
     bol.setValue('validation_status', 'not_run')
     bol.setValue('validation_checked_at', '')
     bol.update()
-    logEvent(bol, 'edited', `Line ${text(current, 'line_no')} ${String(current.operation() || 'changed')}`)
+    logEvent(bol, 'edited', details)
+}
+
+/** after insert/update/delete: totals, stale validation and the audit trail follow the lines. */
+export function afterLineChange(current: any, previous: any): void {
+    const details = `Line ${text(current, 'line_no')} ${String(current.operation() || 'changed')}`
+    const bolId = text(current, 'bol')
+    rollUp(bolId, details)
+    const before = previous ? text(previous, 'bol') : ''
+    if (before && before !== bolId) rollUp(before, `Line ${text(current, 'line_no')} moved to another BOL`)
 }

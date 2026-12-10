@@ -36,6 +36,23 @@ export function guardBolDelete(current: any): void {
     logEvent(current, 'deleted', 'Draft deleted')
 }
 
+/** before insert: a BOL is always born a draft, whatever the caller sent. */
+export function initializeBol(current: any): void {
+    current.setValue('status', 'draft')
+    current.setValue('validation_status', 'not_run')
+    current.setValue('carrier_authority_status', 'not_checked')
+    ;[
+        'finalized_by',
+        'finalized_at',
+        'voided_by',
+        'voided_at',
+        'void_reason',
+        'validation_checked_at',
+        'carrier_checked_at',
+    ].forEach((field) => current.setValue(field, ''))
+    ;['total_handling_units', 'total_packages', 'total_weight'].forEach((field) => current.setValue(field, 0))
+}
+
 export function logBolCreated(current: any): void {
     logEvent(current, 'created')
 }

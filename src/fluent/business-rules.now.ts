@@ -1,9 +1,24 @@
 import { BusinessRule } from '@servicenow/sdk/core'
-import { guardBolDelete, guardBolUpdate, logBolCreated, logBolEdited } from '../server/rules/bol'
+import {
+    guardBolDelete,
+    guardBolUpdate,
+    initializeBol,
+    logBolCreated,
+    logBolEdited,
+} from '../server/rules/bol'
 import { afterLineChange, guardLineDelete, prepareLine } from '../server/rules/lines'
 import { guardAttachmentDelete, guardEvent } from '../server/rules/retention'
 
 // These rules, not ACLs, enforce the locks: they apply to system admins too.
+
+BusinessRule({
+    $id: Now.ID['br-bol-initialize'],
+    name: 'Initialize new BOL',
+    table: 'x_8897_hello_world_bol',
+    when: 'before',
+    action: ['insert'],
+    script: initializeBol,
+})
 
 BusinessRule({
     $id: Now.ID['br-bol-update-guard'],

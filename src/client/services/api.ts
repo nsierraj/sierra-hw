@@ -1,3 +1,4 @@
+import { pickDocuments } from '../utils/documents'
 import type { BolDetail, Dashboard, EventRow } from '../types'
 
 const BASE = '/api/x_8897_hello_world/v1/compliance'
@@ -24,6 +25,20 @@ async function call<T>(path: string, method = 'GET', body?: object): Promise<T> 
     return json.result as T
 }
 
+/** The attachment id of each BOL's current PDF. A failure only hides the links. */
+async function documentsFor(rows: { [field: string]: { value: string; display_value: string } }[]) {
+    if (rows.length === 0) return {}
+    const params = new URLSearchParams({
+        sysparm_query: `table_name=x_8897_hello_world_bol^table_sys_idIN${rows.map((row) => row.sys_id.value).join(',')}`,
+    })
+    const response = await send(`/api/now/attachment?${params.toString()}`)
+    if (!response.ok) return {}
+    return pickDocuments(
+        rows.map((row) => ({ sysId: row.sys_id.value, number: row.number.value, status: row.status.value })),
+        (await response.json()).result
+    )
+}
+
 export const api = {
     me: () => call<{ isAdmin: boolean; isCoordinator: boolean }>('/me'),
     dashboard: () => call<Dashboard>('/dashboard'),
@@ -48,8 +63,10 @@ export const api = {
         const response = await send(`/api/now/table/x_8897_hello_world_bol?${params.toString()}`)
         if (!response.ok) throw new Error(`The list could not be loaded (${response.status}).`)
         const json = await response.json()
+        const rows = json.result as { [field: string]: { value: string; display_value: string } }[]
         return {
-            rows: json.result as { [field: string]: { value: string; display_value: string } }[],
+            rows,
+            documents: await documentsFor(rows),
             total: Number(response.headers.get('X-Total-Count') || json.result.length),
         }
     },

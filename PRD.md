@@ -181,10 +181,10 @@ All tables use the scope prefix `x_8897_hello_world_`.
 | Table | Purpose | Key fields |
 |---|---|---|
 | `x_8897_hello_world_bol` | BOL header | `number` (auto, e.g. `BOL0001001`), `pro_number`, `bol_type`, `freight_terms`, `ship_date`, `delivery_date`, shipper / consignee / bill-to fields (name, street, city, state, zip, contact, phone), `carrier_name`, `carrier_usdot`, `carrier_mc`, `carrier_scac`, `special_instructions`, `declared_value`, `total_handling_units`, `total_packages`, `total_weight`, `status` (draft / finalized / voided), `void_reason`, `voided_by`, `voided_at`, `finalized_by`, `finalized_at`, `validation_status` (not_run / pass / warnings / errors), `carrier_authority_status` (not_checked / active / inactive / out_of_service / not_found / unable_to_verify), `validation_checked_at` |
-| `x_8897_hello_world_bol_line_item` | Line items | `bol` (ref), `line_no`, `handling_unit_qty`, `handling_unit_type`, `package_qty`, `package_type`, `weight`, `length`, `width`, `height`, `description`, `nmfc_item`, `freight_class` (ref), `density` (calc), `suggested_class` (calc) |
-| `x_8897_hello_world_validation_result` | Latest findings per BOL | `bol` (ref), `rule_code`, `severity`, `field`, `message`, `checked_at` |
+| `x_8897_hello_world_bol_line` | Line items | `bol` (ref), `line_no`, `handling_unit_qty`, `handling_unit_type`, `package_qty`, `package_type`, `weight`, `length`, `width`, `height`, `description`, `nmfc_item`, `freight_class` (ref), `density` (calc), `suggested_class` (calc) |
+| `x_8897_hello_world_finding` | Latest findings per BOL | `bol` (ref), `rule_code`, `severity`, `field`, `message`, `checked_at` |
 | `x_8897_hello_world_bol_event` | Lifecycle audit log (append-only) | `bol` (ref), `event_type`, `user`, `timestamp` (sys_created_on), `details` (JSON string) |
-| `x_8897_hello_world_freight_class` | Reference: allowed classes and density bands | `class_value`, `min_density`, `max_density`, `active` |
+| `x_8897_hello_world_frt_class` | Reference: allowed classes and density bands | `class_value`, `min_density`, `max_density`, `active` |
 
 **System properties**
 - `x_8897_hello_world.fmcsa.webkey`: FMCSA API key. Set per instance; **never committed** to the repo. A credential record is an acceptable alternative.
@@ -201,7 +201,7 @@ All tables use the scope prefix `x_8897_hello_world_`.
 ### 7.1 FMCSA carrier lookup (QCMobile API)
 - **Purpose:** check carrier operating status by USDOT number (FR-12).
 - **Access:** a free FMCSA developer **webKey**, obtained by registering on FMCSA's developer portal. It is a **prerequisite** for the live demo.
-- **Implementation:** a Fluent `RestMessage` (outbound REST) with a `RetryPolicy` for transient failures, called from a server-side Script Include. The webKey is read from the system property at runtime.
+- **Implementation:** a Fluent `RestMessage` (outbound REST) called from a server module. The webKey is read from the system property at runtime. There is no retry policy, because retries would break the 5-second cap.
 - **Contract:** the exact endpoint paths and the response fields that mean "allowed to operate," "out of service," and authority status are ***to be verified against FMCSA's QCMobile developer documentation*** during implementation. This PRD defines the check by what it means (active authority, not out of service), not by field names.
 - **Failure handling:** a timeout, non-2xx response, or missing key gives the status "Unable to verify" with a Warning finding. The UI never hangs on FMCSA.
 - **Rate limiting:** results are cached per USDOT number for a short time (for example 15 minutes) so repeated validations of the same carrier don't call FMCSA again.
@@ -226,19 +226,19 @@ CSL denied-party API, USITC HTS, ACE, ACI, SAT, NMFTA ClassIT, and TMS/ERP syste
   - `?view=bol&id=<sys_id>` (view/edit)
   - `?view=new`
   - `?view=audit` (admin only)
-- Lists use `NowRecordListConnected`. Record forms are wrapped in `RecordProvider`. Dirty-state tracking is on for every form.
+- Record forms are wrapped in `RecordProvider`, with dirty-state tracking. The repository list uses the Table API so that filters can live in the URL (FR-19), and line items are listed in their own panel.
 - Table API calls use `sysparm_display_value=all` and the `X-UserToken: window.g_ck` header.
 - The page title updates by context, including detection of the Polaris iframe (`window.self !== window.top`).
 - An **Application Menu** ("Compliance Docs") with modules for Dashboard, Bills of Lading, Freight Classes (admin), and Audit Log (admin).
 
 ### 8.3 Server
-- **Scripted REST API** (`/api/x_8897_hello_world/compliance/v1/…`):
+- **Scripted REST API** (`/api/x_8897_hello_world/v1/compliance/…`):
   - `POST /bol/{id}/validate` runs every rule, writes findings and summary fields, and logs an event.
   - `POST /bol/{id}/finalize` validates, sets status, generates the PDF, and logs events.
   - `POST /bol/{id}/void` takes a reason, stamps the PDF, and logs an event.
   - `POST /bol/{id}/duplicate`
   - `GET /dashboard` returns aggregates for FR-20.
-- **Script Includes:** `BolValidator` (rule engine with pluggable rules), `FmcsaClient`, `BolPdfGenerator`, and `BolAudit`.
+- **Server modules:** platform-free rules in `src/server/domain/`, and Glide services (validation, FMCSA client, PDF, audit) in `src/server/services/`.
 - **Business rules:**
   - recalculate totals on line-item change,
   - log Created and Edited events,
@@ -303,9 +303,16 @@ All statements below are ***to verify*** against the primary source before they 
 
 ## 13. Open questions
 
-1. **PDF generation:** server-side through ServiceNow's PDF Generation Utilities plugin (if it is available on the instance), or client-side with a JS PDF library that uploads the file as an attachment? *Check plugin availability on the dev instance.*
-2. **Barcode rendering:** Code 128 or QR, and is it rendered server-side into the HTML or PDF, or client-side?
-3. **Draft deletion:** can coordinators delete drafts that were never finalized, or is everything void-only?
-4. **App identity:** rename the app from "Hello World App" (scope `x_8897_hello_world` stays) to something like "Compliance Docs"?
-5. **FMCSA key:** register for the webKey, and decide whether it lives in a system property or a credential record.
+### Resolved during implementation
+1. **PDF generation:** server-side with PDF Generation Utilities (active on the dev instance).
+2. **Barcode:** Code 128, drawn on the server as HTML table cells.
+3. **Draft deletion:** drafts can be deleted by coordinators, and the deletion is logged. Finalized and voided BOLs can't be deleted.
+
+### Still open
+4. **App identity:** rename the app from "Hello World App" (scope `x_8897_hello_world` stays) to something like "Compliance Docs"? The navigator menu already uses "Compliance Docs".
+5. **FMCSA key:** register for the webKey. The app reads it from a system property.
 6. **BOL numbering:** is the auto-number format (`BOL` + 7 digits) acceptable, or should it be shipper-prefixed?
+
+### To verify
+- Freight density bands come from a secondary source (Freightquote); NMFTA's pages could not be read.
+- FMCSA documents the field names but not the JSON layout, so the live response still has to be checked.

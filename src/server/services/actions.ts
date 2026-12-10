@@ -26,6 +26,8 @@ export function finalize(bol: any): ActionResult {
     const result = runValidation(bol)
     // PDF first: a finalized BOL always has its document.
     if (!generatePdf(bol, '')) return fail(PDF_FAILED)
+    // While still a draft: the retention rule keeps every document of a finalized BOL.
+    deletePdfs(bol, 'DRAFT')
 
     bol.setValue('status', 'finalized')
     bol.setValue('finalized_by', userId())
@@ -34,7 +36,6 @@ export function finalize(bol: any): ActionResult {
         deletePdfs(bol, '')
         return fail('The BOL could not be finalized.')
     }
-    deletePdfs(bol, 'DRAFT')
     logEvent(bol, 'pdf_generated', 'Final PDF')
     logEvent(bol, 'finalized', `Open findings: ${result.counts.error} errors, ${result.counts.warning} warnings`)
     return done('BOL finalized.')
