@@ -53,7 +53,7 @@ This repo includes Claude Code skills from [ServiceNow-SDK-CC-Starter](https://g
 | `/issue-interview` | Turns an issue into a spec through Q&A and labels it `ready` |
 | `/git-issues-start` | Implements `ready` issues in isolated worktrees and leaves changes uncommitted for review |
 | `/git-issues-end` | Commits each issue on a feature branch, opens a PR that closes the issues when merged, and removes the worktrees |
-| `/deploy [dev\|uat\|prod]` | Builds and installs to an instance. Only `dev` is configured; it uses the `snkb-pdi` auth alias |
+| `/deploy [dev\|uat\|prod]` | Builds and installs to an instance. `dev` uses the `snkb-pdi` auth alias and `uat` uses `uat`; `prod` isn't configured |
 | `/push` | Commits everything on a feature branch, pushes it and opens a PR |
 | `/teams-issue-summary <range>` | Produces a Teams-ready markdown table for a range of issues |
 

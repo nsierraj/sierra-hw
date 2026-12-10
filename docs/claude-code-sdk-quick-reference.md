@@ -192,6 +192,6 @@ Run `git diff --stat` and `git diff` **before** `/git-issues-end`; that review i
 ## How this repo differs from the post
 
 - The post spells the frontmatter flag `user_invocable: true`; this repo's skills use `user-invocable: true`.
-- This repo's `/deploy` maps `dev` to the `snkb-pdi` auth alias and always builds first; `uat` and `prod` aren't configured yet.
+- This repo's `/deploy` maps `dev` to the `snkb-pdi` auth alias and `uat` to the `uat` alias, and always builds first; `prod` isn't configured yet.
 - The post's example shows SDK 4.6.x; this repo pins `@servicenow/sdk` 4.14.0.
 - The post pushes straight to `main` for solo work. This repo protects `main`, so `/push` and `/git-issues-end` open pull requests instead.
