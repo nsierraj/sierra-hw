@@ -26,10 +26,13 @@ function partyBlock(title: string, party: Party): string {
     return `<td class="box"><div class="label">${title}</div>${rows || '—'}</td>`
 }
 
+/** A default unit type means nothing without a quantity. */
+const units = (quantity: number, type: string): string => (quantity ? `${escapeHtml(quantity)} ${escapeHtml(type)}` : '')
+
 function lineRow(line: Line): string {
     return `<tr>
-<td>${escapeHtml(line.handlingUnitQty || '')} ${escapeHtml(line.handlingUnitType)}</td>
-<td>${escapeHtml(line.packageQty || '')} ${escapeHtml(line.packageType)}</td>
+<td>${units(line.handlingUnitQty, line.handlingUnitType)}</td>
+<td>${units(line.packageQty, line.packageType)}</td>
 <td class="num">${escapeHtml(line.weight || '')}</td>
 <td>${escapeHtml(line.description)}</td>
 <td>${escapeHtml(line.nmfcItem)}</td>
@@ -41,7 +44,7 @@ function barcodeBlock(label: string, value: string): string {
     if (!value) return ''
     return `<td style="vertical-align:top;padding-right:24px"><div class="label">${label}</div>${barcodeHtml(
         value
-    )}<div>${escapeHtml(value)}</div></td>`
+    )}<div style="margin-top:4px">${escapeHtml(value)}</div></td>`
 }
 
 export function renderBolHtml(bol: Bol, lines: Line[], stamp: Stamp, voidReason = ''): string {

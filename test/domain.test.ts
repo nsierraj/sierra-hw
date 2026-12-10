@@ -157,3 +157,9 @@ test('a later active check clears a carrier issue', () => {
     ])
     assert.deepEqual(result, [{ usdot: '2', name: '2', status: 'out_of_service', bols: 2 }])
 })
+
+test('PDF omits a unit type that has no quantity', () => {
+    const html = renderBolHtml(bol, [{ ...line, packageQty: 0 }], '')
+    assert.ok(!html.includes('carton'))
+    assert.ok(html.includes('1 pallet'))
+})
