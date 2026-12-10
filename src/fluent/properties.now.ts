@@ -27,7 +27,7 @@ Property({
     $meta: { installMethod: 'once' },
     name: 'x_8897_hello_world.fmcsa.enabled',
     type: 'boolean',
-    value: true,
-    description: 'When false, every carrier check returns "Unable to verify".',
+    value: false,
+    description: 'Turns the FMCSA carrier check on. When false, carriers show "Not checked" with no warning.',
     roles: { read: ['x_8897_hello_world.admin'], write: ['x_8897_hello_world.admin'] },
 })

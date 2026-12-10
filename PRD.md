@@ -189,7 +189,7 @@ All tables use the scope prefix `x_8897_hello_world_`.
 **System properties**
 - `x_8897_hello_world.fmcsa.webkey`: FMCSA API key. Set per instance; **never committed** to the repo. A credential record is an acceptable alternative.
 - `x_8897_hello_world.fmcsa.timeout_ms`: default 5000.
-- `x_8897_hello_world.fmcsa.enabled`: kill switch. When it is false, every carrier check returns "Unable to verify".
+- `x_8897_hello_world.fmcsa.enabled`: turns the carrier check on. **Off for the demo** (decided 2026-12-10): carriers show "Not checked" with no finding. When it is on and FMCSA can't be reached or no key is set, the result is "Unable to verify" with a warning.
 
 **Demo data**
 - Seed BOLs, line items, and freight classes through `Record()` with `$meta: { installMethod: 'demo' }`. Freight classes are installed normally, since they are reference data.
@@ -200,7 +200,7 @@ All tables use the scope prefix `x_8897_hello_world_`.
 
 ### 7.1 FMCSA carrier lookup (QCMobile API)
 - **Purpose:** check carrier operating status by USDOT number (FR-12).
-- **Access:** a free FMCSA developer **webKey**, obtained by registering on FMCSA's developer portal. It is a **prerequisite** for the live demo.
+- **Access:** a free FMCSA developer **webKey**, obtained by registering on FMCSA's developer portal. It is needed only when the carrier check is turned on (it is off for the demo).
 - **Implementation:** a Fluent `RestMessage` (outbound REST) called from a server module. The webKey is read from the system property at runtime. There is no retry policy, because retries would break the 5-second cap.
 - **Contract:** the exact endpoint paths and the response fields that mean "allowed to operate," "out of service," and authority status are ***to be verified against FMCSA's QCMobile developer documentation*** during implementation. This PRD defines the check by what it means (active authority, not out of service), not by field names.
 - **Failure handling:** a timeout, non-2xx response, or missing key gives the status "Unable to verify" with a Warning finding. The UI never hangs on FMCSA.
@@ -282,9 +282,9 @@ All statements below are ***to verify*** against the primary source before they 
 
 ## 11. Success criteria (demo)
 
-1. **End-to-end flow on the dev instance:** create a BOL, see inline validation, validate with a **live FMCSA call** (both an active and an inactive or out-of-service carrier are shown), finalize, download the PDF with a scannable barcode, then see the BOL on the dashboard and its full event timeline.
+1. **End-to-end flow on the dev instance:** create a BOL, see inline validation, validate (the live FMCSA call is switched off for the demo; carrier statuses come from sample data), finalize, download the PDF with a scannable barcode, then see the BOL on the dashboard and its full event timeline.
 2. **Void path:** void a finalized BOL with a reason, see the VOID-stamped PDF and the event, and confirm that delete is refused.
-3. **Polish:** the UI looks native to Horizon, has no console errors, and handles loading, empty, and error states, including "Unable to verify" when FMCSA is disabled.
+3. **Polish:** the UI looks native to Horizon, has no console errors, and handles loading, empty, and error states, including "Not checked" while the carrier check is off.
 4. **Build hygiene:** `npm run build` passes with no errors. `keys.ts` is committed. Demo data installs as demo records.
 5. **Story:** a 3–5 minute walkthrough script and screenshots in the README.
 
@@ -310,7 +310,7 @@ All statements below are ***to verify*** against the primary source before they 
 
 ### Still open
 4. **App identity:** rename the app from "Hello World App" (scope `x_8897_hello_world` stays) to something like "Compliance Docs"? The navigator menu already uses "Compliance Docs".
-5. **FMCSA key:** register for the webKey. The app reads it from a system property.
+5. **FMCSA key:** not needed while the carrier check is off. Register for one to turn the check on.
 6. **BOL numbering:** is the auto-number format (`BOL` + 7 digits) acceptable, or should it be shipper-prefixed?
 
 ### To verify

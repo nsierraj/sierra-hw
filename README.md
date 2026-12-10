@@ -32,20 +32,20 @@ Always run `npm run build` and make sure it passes before deploying.
 ## After the first deploy
 
 1. Give users the `x_8897_hello_world.coordinator` role, or `x_8897_hello_world.admin` (includes coordinator).
-2. Register for a free webKey on the [FMCSA developer site](https://mobile.fmcsa.dot.gov/QCDevsite/) and set it in the system property `x_8897_hello_world.fmcsa.webkey`. Never commit it. Without a key every carrier check reads "Unable to verify".
+2. The FMCSA carrier check is **off** for the demo, so carriers show "Not checked". To turn it on, register for a free webKey on the [FMCSA developer site](https://mobile.fmcsa.dot.gov/QCDevsite/), set it in `x_8897_hello_world.fmcsa.webkey` (never commit it), and set `x_8897_hello_world.fmcsa.enabled` to `true`.
 3. The PDF Generation Utilities plugin (`com.snc.apppdfgenerator`) must be active.
 4. Open **Compliance Docs > Dashboard** in the navigator (page `x_8897_hello_world_compliance.do`).
 
-Demo data uses fictional companies and USDOT numbers (`999999xx`), and its carrier statuses are sample values. Demo finalized BOLs have no PDF until you use **Generate PDF**.
+Demo data uses fictional companies and USDOT numbers (`999999xx`), and its carrier statuses (including those on the dashboard) are sample values. Demo finalized BOLs have no PDF until you use **Generate PDF**.
 
 ## Demo walkthrough (3 to 5 minutes)
 
 Run it as a coordinator who is not a system admin.
 
 1. **Dashboard:** counts by status, finalized per week, the out-of-service demo carrier, open findings.
-2. **New BOL:** enter shipper and consignee, give one a four-digit ZIP to show the inline check, enter a real carrier's USDOT number, and save.
+2. **New BOL:** enter shipper and consignee, give one a four-digit ZIP to show the inline check, enter any USDOT number, and save.
 3. **Add a line:** weight 960 lb, 48 x 40 x 48 in, one pallet, class 85. Validation suggests class 70 from the density.
-4. **Fix and revalidate:** correct the ZIP. The result refreshes after each save and shows the live FMCSA status.
+4. **Fix and revalidate:** correct the ZIP. The result refreshes after each save.
 5. **Finalize:** the dialog lists any open findings. Download the PDF and scan its barcode.
 6. **Void:** give a reason. The VOID-stamped PDF is added and the original is kept. Then **Duplicate as new draft**.
 7. **Audit:** show the timeline on the BOL, then the global audit log as a compliance admin.
@@ -56,7 +56,7 @@ The build and the local tests don't exercise the platform. After deploying, conf
 
 - Saving a new BOL opens its view, and a new line is attached to that BOL.
 - The PDF renders both barcodes and they scan; the file names end in `.pdf`.
-- The live FMCSA lookup returns a status for a real USDOT number, run as a coordinator.
+- Only if the carrier check is turned on: the live FMCSA lookup returns a status for a real USDOT number, run as a coordinator.
 - A finalized BOL, its lines and its PDF can't be edited or deleted; a draft can be deleted.
 - Deploying a second time with demo data installs without errors.
 

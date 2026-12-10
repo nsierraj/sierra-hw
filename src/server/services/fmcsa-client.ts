@@ -32,8 +32,10 @@ function cached(usdot: string): CarrierResult | null {
 
 export function checkCarrier(usdot: string): CarrierResult {
     const unable: CarrierResult = { status: 'unable_to_verify', checkedAt: '' }
-    if (!/^\d{1,8}$/.test(usdot)) return { status: 'not_checked', checkedAt: '' }
-    if (gs.getProperty('x_8897_hello_world.fmcsa.enabled', 'true') !== 'true') return unable
+    const skipped: CarrierResult = { status: 'not_checked', checkedAt: '' }
+    if (!/^\d{1,8}$/.test(usdot)) return skipped
+    // Switched off on purpose: no warning. Enabled without a key is still "unable to verify".
+    if (gs.getProperty('x_8897_hello_world.fmcsa.enabled', 'false') !== 'true') return skipped
 
     const hit = cached(usdot)
     if (hit) return hit
