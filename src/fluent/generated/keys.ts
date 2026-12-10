@@ -161,6 +161,138 @@ declare global {
                         table: 'sys_script'
                         id: '2fe2933552294fc9a8adac79b7c5edda'
                     }
+                    'cs-bill_to-zip': {
+                        table: 'sys_script_client'
+                        id: '75dcf8129fd44b8d8ee4d435881aedac'
+                    }
+                    'cs-carrier-usdot': {
+                        table: 'sys_script_client'
+                        id: 'b6bc8c92f4c54d65b037842d98ca9668'
+                    }
+                    'cs-consignee-zip': {
+                        table: 'sys_script_client'
+                        id: 'ce38107f15cc4ead9d2e4eff8f56caa9'
+                    }
+                    'cs-shipper-zip': {
+                        table: 'sys_script_client'
+                        id: '03b27cae256846419e7c0b719bfb9d52'
+                    }
+                    'demo-bol-d1': {
+                        table: 'x_8897_hello_world_bol'
+                        id: '656152ca2f1e42ff8cc122f27272cbd6'
+                    }
+                    'demo-bol-d2': {
+                        table: 'x_8897_hello_world_bol'
+                        id: 'ad08934c695e480e828c4a5bec1cba36'
+                    }
+                    'demo-bol-d3': {
+                        table: 'x_8897_hello_world_bol'
+                        id: '09a5ce3774a04590914b52b30d83d6f9'
+                    }
+                    'demo-bol-d4': {
+                        table: 'x_8897_hello_world_bol'
+                        id: '80a0209e7a0e4aeeadefcc187a36da07'
+                    }
+                    'demo-bol-d5': {
+                        table: 'x_8897_hello_world_bol'
+                        id: 'e2136c120cb941699d408bb3ca2b8880'
+                    }
+                    'demo-bol-d6': {
+                        table: 'x_8897_hello_world_bol'
+                        id: 'd6cdd9fcf2cb4ab68a8957d097ef0c42'
+                    }
+                    'demo-bol-d7': {
+                        table: 'x_8897_hello_world_bol'
+                        id: '238767cd0d974b408bdbc511790f63c7'
+                    }
+                    'demo-event-d1-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '3051cec7473c4255a384bf1a93f16c7e'
+                    }
+                    'demo-event-d1-finalized': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '1693694d156b450e88f4538bcc69c805'
+                    }
+                    'demo-event-d2-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '0ae352c013c64d48af30362b4c3a4bd2'
+                    }
+                    'demo-event-d2-finalized': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '8d8e7da3b89a433aa1c8b4b308a14c8d'
+                    }
+                    'demo-event-d3-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: 'e8871744d32e467aa32acc171ac2cdf5'
+                    }
+                    'demo-event-d3-finalized': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '080406bc270748c5a33af67a4173335b'
+                    }
+                    'demo-event-d4-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '1ef92afbec47494a8143465b4526ab10'
+                    }
+                    'demo-event-d4-finalized': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: 'ad2a3ec75cf74a88975fd7f1532df787'
+                    }
+                    'demo-event-d4-voided': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '06f8ce8f422845b1ac113cf4d630536a'
+                    }
+                    'demo-event-d5-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '6e9718d58539484a9178c2cd952ad7d4'
+                    }
+                    'demo-event-d5-finalized': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: '4a0912f550ff4742b5fb4057284d8fa8'
+                    }
+                    'demo-event-d6-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: 'c315f9eed7c0427d91e8393be5e12172'
+                    }
+                    'demo-event-d7-created': {
+                        table: 'x_8897_hello_world_bol_event'
+                        id: 'f2aecb44f0da4433a39e1618c6289110'
+                    }
+                    'demo-finding-d3': {
+                        table: 'x_8897_hello_world_finding'
+                        id: '9df347946e3e40c5ab2c0401e8d7f04f'
+                    }
+                    'demo-finding-d6': {
+                        table: 'x_8897_hello_world_finding'
+                        id: '6a568e7b83d94a92b74286967232f9dc'
+                    }
+                    'demo-line-d1': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: '5096c63617f3484a95d12da328322f61'
+                    }
+                    'demo-line-d2': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: '6545d7ddd40545b0bc99b832c0a14bf3'
+                    }
+                    'demo-line-d3': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: '63a276fc72e346e9913bcacfb60a4fc8'
+                    }
+                    'demo-line-d4': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: '385d152496fa4a3aa62368853be50998'
+                    }
+                    'demo-line-d5': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: 'ac4ffd4df85241e79057f3dd5f649fb0'
+                    }
+                    'demo-line-d6': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: '4644aed421f945828b964774f70a6331'
+                    }
+                    'demo-line-d7': {
+                        table: 'x_8897_hello_world_bol_line'
+                        id: 'b990e359e61e4293b6c4a914d26a64db'
+                    }
                     'fmcsa-message': {
                         table: 'sys_rest_message'
                         id: 'adc022e425aa4317ada3a7c0faaa5fde'
@@ -248,6 +380,30 @@ declare global {
                     'frt-class-92-5': {
                         table: 'x_8897_hello_world_frt_class'
                         id: '62652023c75d444ea7ebb98897aeb20b'
+                    }
+                    'menu-compliance': {
+                        table: 'sys_app_application'
+                        id: '81d7998d907a42b1abf908d1cc553f35'
+                    }
+                    'module-audit': {
+                        table: 'sys_app_module'
+                        id: 'adb2a145a3284ba4a58164b6f944c2c4'
+                    }
+                    'module-classes': {
+                        table: 'sys_app_module'
+                        id: 'f719062f1c704cd8a2c8d189eec27031'
+                    }
+                    'module-dashboard': {
+                        table: 'sys_app_module'
+                        id: '3ae2cbda109b43b3b4bbc09e46d1d1b9'
+                    }
+                    'module-list': {
+                        table: 'sys_app_module'
+                        id: '4908cf2668ed466f927187fef3466620'
+                    }
+                    'module-new': {
+                        table: 'sys_app_module'
+                        id: '0e76cc97e7ce4f9e83525c02e59be20f'
                     }
                     package_json: {
                         table: 'sys_module'
@@ -3230,6 +3386,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: '6f812ea949a94dfdb76f49afaea1da0d'
+                        key: {
+                            name: 'x_8897_hello_world/main.js.map'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '705c0ff66b17477f9c25df2239d66b93'
                         key: {
@@ -4108,6 +4271,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '8fa9f90341ef4fe5b1099ea12b55cd43'
+                        key: {
+                            application_file: 'c9de8271b0cd4d91b17967cc3605a117'
+                            source_artifact: '95d6429b5a9948eca9924aa4b3d94964'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '9142d40a77434c25991987e18c4ea6f1'
                         key: {
@@ -4202,6 +4373,13 @@ declare global {
                             }
                             element: 'shipper_phone'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact'
+                        id: '95d6429b5a9948eca9924aa4b3d94964'
+                        key: {
+                            name: 'x_8897_hello_world_compliance.do - BYOUI Files'
                         }
                     },
                     {
@@ -4497,6 +4675,13 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_ux_lib_asset'
+                        id: 'a23195e45a9e46f5b27f3f67e0040dc5'
+                        key: {
+                            name: 'x_8897_hello_world/main'
                         }
                     },
                     {
@@ -5626,6 +5811,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'c96aec23e36f4d6495b1ef705c99feba'
+                        key: {
+                            application_file: '6f812ea949a94dfdb76f49afaea1da0d'
+                            source_artifact: '95d6429b5a9948eca9924aa4b3d94964'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_page'
+                        id: 'c9de8271b0cd4d91b17967cc3605a117'
+                        key: {
+                            endpoint: 'x_8897_hello_world_compliance.do'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'ca5f863b2b70444bbcb047aaa6659723'
                         key: {
@@ -6339,6 +6539,14 @@ declare global {
                             value: 'NY'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: 'efee6201efe943e9b42552b617432105'
+                        key: {
+                            application_file: 'a23195e45a9e46f5b27f3f67e0040dc5'
+                            source_artifact: '95d6429b5a9948eca9924aa4b3d94964'
                         }
                     },
                     {

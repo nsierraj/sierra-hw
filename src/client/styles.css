@@ -1,0 +1,54 @@
+:root {
+    --cd-bg: rgb(var(--now-color_background--primary, 255, 255, 255));
+    --cd-surface: rgb(var(--now-container--color, 255, 255, 255));
+    --cd-surface-alt: rgb(var(--now-color_background--secondary, 245, 247, 249));
+    --cd-border: rgb(var(--now-container--border-color, 207, 213, 215));
+    --cd-text: rgb(var(--now-color_text--primary, 16, 23, 26));
+    --cd-muted: rgb(var(--now-color_text--secondary, 75, 85, 89));
+    --cd-primary: rgb(var(--now-actionable--primary--background-color, 0, 128, 163));
+    --cd-critical: rgb(var(--now-color_alert--critical-3, 189, 28, 43));
+    --cd-warning: rgb(var(--now-color_alert--warning-4, 138, 90, 0));
+    --cd-positive: rgb(var(--now-color_alert--positive-3, 22, 125, 70));
+    --cd-space: var(--now-static-space--lg, 1rem);
+    --cd-radius: var(--now-container--border-radius, 8px);
+}
+body {
+    margin: 0;
+    background: var(--cd-bg);
+    color: var(--cd-text);
+    font-family: var(--now-font-family, Lato, Arial, sans-serif);
+    line-height: var(--now-static-line-height, 1.25);
+}
+.cd-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cd-space); padding: var(--cd-space); border-bottom: 1px solid var(--cd-border); }
+.cd-header h1 { font-size: 1.25rem; margin: 0 auto 0 0; }
+.cd-main { padding: var(--cd-space); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cd-space); }
+.cd-panel { background: var(--cd-surface); border: 1px solid var(--cd-border); border-radius: var(--cd-radius); padding: var(--cd-space); min-width: 0; }
+.cd-panel h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+.cd-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.cd-spread { justify-content: space-between; }
+.cd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--cd-space); }
+.cd-stat { background: var(--cd-surface); color: var(--cd-text); border: 1px solid var(--cd-border); border-radius: var(--cd-radius); padding: var(--cd-space); text-align: left; cursor: pointer; font: inherit; }
+.cd-stat strong { display: block; font-size: 2rem; }
+.cd-scroll { overflow-x: auto; }
+.cd-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.cd-table th, .cd-table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--cd-border); vertical-align: top; }
+.cd-table th { color: var(--cd-muted); font-weight: 600; }
+.cd-link { background: none; border: none; padding: 0; font: inherit; color: var(--cd-primary); cursor: pointer; text-decoration: underline; }
+a.cd-link { text-decoration: underline; }
+.cd-chip { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.5rem; font-size: 0.75rem; white-space: nowrap; }
+.cd-bad { color: var(--cd-critical); }
+.cd-warn { color: var(--cd-warning); }
+.cd-good { color: var(--cd-positive); }
+.cd-neutral { color: var(--cd-muted); }
+.cd-muted { color: var(--cd-muted); font-size: 0.875rem; }
+.cd-message { padding: 0.75rem var(--cd-space); border: 1px solid currentColor; border-radius: var(--cd-radius); }
+.cd-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; }
+.cd-filters label { display: grid; gap: 0.25rem; font-size: 0.75rem; color: var(--cd-muted); }
+.cd-filters input, .cd-filters select, .cd-textarea { font: inherit; color: var(--cd-text); background: var(--cd-surface); border: 1px solid var(--cd-border); border-radius: 4px; padding: 0.4rem 0.5rem; }
+.cd-textarea { width: 100%; box-sizing: border-box; min-height: 5rem; }
+.cd-bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; align-items: end; height: 10rem; }
+.cd-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.25rem; height: 100%; font-size: 0.75rem; }
+.cd-fill { display: block; width: 100%; background: var(--cd-primary); border-radius: 4px 4px 0 0; }
+/* Room for the platform's loading overlay, which is absolutely positioned. */
+.cd-form { position: relative; min-height: 16rem; }
+:focus-visible { outline: 2px solid var(--cd-primary); outline-offset: 2px; }
