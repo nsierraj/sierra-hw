@@ -1,7 +1,7 @@
 import { GlideAggregate, GlideRecord } from '@servicenow/glide'
-import { carriersWithIssues, weeklyCounts, type CarrierCheck } from '../domain/dashboard'
-import { listPdfs } from './pdf'
-import { BOL, EVENT, FINDING, forEachLine, text, today, toLine } from './records'
+import { carriersWithIssues, weeklyCounts, type CarrierCheck } from '../domain/dashboard.ts'
+import { listPdfs } from './pdf.ts'
+import { BOL, EVENT, FINDING, forEachLine, text, today, toLine } from './records.ts'
 
 const display = (gr: any, field: string): string => String(gr.getDisplayValue(field) || '')
 

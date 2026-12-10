@@ -1,9 +1,9 @@
 import { GlideRecord } from '@servicenow/glide'
-import { BUSINESS_FIELDS } from '../domain/policy'
-import { logEvent } from './audit'
-import { deletePdfs, generatePdf, hasPdf } from './pdf'
-import { BOL, forEachLine, getBol, LINE, nowValue, text, userId } from './records'
-import { runValidation } from './validate'
+import { BUSINESS_FIELDS } from '../domain/policy.ts'
+import { logEvent } from './audit.ts'
+import { deletePdfs, generatePdf, hasPdf } from './pdf.ts'
+import { BOL, forEachLine, getBol, LINE, nowValue, text, userId } from './records.ts'
+import { runValidation } from './validate.ts'
 
 export interface ActionResult {
     ok: boolean

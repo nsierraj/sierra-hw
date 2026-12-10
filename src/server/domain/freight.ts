@@ -1,4 +1,4 @@
-import type { ClassBand, Line } from './types'
+import type { ClassBand, Line } from './types.ts'
 
 const CUBIC_INCHES_PER_CUBIC_FOOT = 1728
 

@@ -1,7 +1,7 @@
 import { gs, GlideSysAttachment } from '@servicenow/glide'
 import { PDFGenerationAPI } from '@servicenow/glide/sn_pdfgeneratorutils'
-import { renderBolHtml, type Stamp } from '../domain/bol-html'
-import { BOL, loadLines, text, toBol } from './records'
+import { renderBolHtml, type Stamp } from '../domain/bol-html.ts'
+import { BOL, loadLines, text, toBol } from './records.ts'
 
 export interface PdfFile {
     sysId: string

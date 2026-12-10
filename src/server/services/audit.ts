@@ -1,5 +1,5 @@
 import { GlideRecord } from '@servicenow/glide'
-import { EVENT, text, userId } from './records'
+import { EVENT, text, userId } from './records.ts'
 
 /** Appends to the audit log. Server-side GlideRecord is the only way events are written. */
 export function logEvent(bol: any, type: string, details = ''): void {

@@ -1,9 +1,9 @@
 import { GlideRecord } from '@servicenow/glide'
-import { carrierFindings, countBySeverity, summarize, validateBol } from '../domain/rules'
-import type { CarrierStatus, Finding, ValidationStatus } from '../domain/types'
-import { logEvent } from './audit'
-import { checkCarrier } from './fmcsa-client'
-import { FINDING, loadClasses, loadLines, nowValue, toBol, today } from './records'
+import { carrierFindings, countBySeverity, summarize, validateBol } from '../domain/rules.ts'
+import type { CarrierStatus, Finding, ValidationStatus } from '../domain/types.ts'
+import { logEvent } from './audit.ts'
+import { checkCarrier } from './fmcsa-client.ts'
+import { FINDING, loadClasses, loadLines, nowValue, toBol, today } from './records.ts'
 
 export interface ValidationResult {
     findings: Finding[]

@@ -1,5 +1,5 @@
-import { density, suggestClass } from './freight'
-import type { Bol, CarrierStatus, ClassBand, Finding, Line, Party, Severity, ValidationStatus } from './types'
+import { density, suggestClass } from './freight.ts'
+import type { Bol, CarrierStatus, ClassBand, Finding, Line, Party, Severity, ValidationStatus } from './types.ts'
 
 export const US_STATES = (
     'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH ' +

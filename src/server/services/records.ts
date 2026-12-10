@@ -1,5 +1,5 @@
 import { gs, GlideDateTime, GlideRecord } from '@servicenow/glide'
-import type { Bol, ClassBand, Line, Party } from '../domain/types'
+import type { Bol, ClassBand, Line, Party } from '../domain/types.ts'
 
 export const BOL = 'x_8897_hello_world_bol'
 export const LINE = 'x_8897_hello_world_bol_line'

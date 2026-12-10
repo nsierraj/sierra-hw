@@ -1,7 +1,7 @@
 import { gs, GlideRecord } from '@servicenow/glide'
-import { density, suggestClass, totals } from '../domain/freight'
-import { logEvent } from '../services/audit'
-import { getBol, LINE, loadClasses, loadLines, text, toLine } from '../services/records'
+import { density, suggestClass, totals } from '../domain/freight.ts'
+import { logEvent } from '../services/audit.ts'
+import { getBol, LINE, loadClasses, loadLines, text, toLine } from '../services/records.ts'
 
 /** True when every BOL this line belongs to (now or before) is still a draft. */
 function parentsAreDraft(current: any, previous: any): boolean {

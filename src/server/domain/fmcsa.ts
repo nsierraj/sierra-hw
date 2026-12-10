@@ -1,4 +1,4 @@
-import type { CarrierStatus } from './types'
+import type { CarrierStatus } from './types.ts'
 
 /**
  * FMCSA QCMobile documents the element names (allowToOperate, outOfService,

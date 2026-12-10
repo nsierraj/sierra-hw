@@ -1,7 +1,7 @@
 import { gs } from '@servicenow/glide'
-import { BUSINESS_FIELDS, SYSTEM_FIELDS, updateError } from '../domain/policy'
-import { logEvent } from '../services/audit'
-import { text } from '../services/records'
+import { BUSINESS_FIELDS, SYSTEM_FIELDS, updateError } from '../domain/policy.ts'
+import { logEvent } from '../services/audit.ts'
+import { text } from '../services/records.ts'
 
 const changedFields = (current: any, fields: string[]): string[] =>
     fields.filter((field) => current.getElement(field).changes())

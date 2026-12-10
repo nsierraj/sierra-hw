@@ -1,5 +1,5 @@
 import { gs } from '@servicenow/glide'
-import { getBol, text } from '../services/records'
+import { getBol, text } from '../services/records.ts'
 
 /** The audit log is append-only for everyone, including system admins. */
 export function guardEvent(current: any): void {

@@ -1,8 +1,8 @@
 import { gs } from '@servicenow/glide'
-import { duplicate, finalize, preview, regeneratePdf, voidBol, type ActionResult } from '../services/actions'
-import { getBol, text } from '../services/records'
-import { runValidation } from '../services/validate'
-import { auditLog, bolDetail, dashboard } from '../services/views'
+import { duplicate, finalize, preview, regeneratePdf, voidBol, type ActionResult } from '../services/actions.ts'
+import { getBol, text } from '../services/records.ts'
+import { runValidation } from '../services/validate.ts'
+import { auditLog, bolDetail, dashboard } from '../services/views.ts'
 
 const isCoordinator = (): boolean => gs.hasRole('x_8897_hello_world.coordinator')
 const isAdmin = (): boolean => gs.hasRole('x_8897_hello_world.admin')

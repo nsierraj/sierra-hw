@@ -1,6 +1,6 @@
-import { barcodeHtml } from './code128'
-import { totals } from './freight'
-import type { Bol, Line, Party } from './types'
+import { barcodeHtml } from './code128.ts'
+import { totals } from './freight.ts'
+import type { Bol, Line, Party } from './types.ts'
 
 export type Stamp = '' | 'DRAFT' | 'VOID'
 

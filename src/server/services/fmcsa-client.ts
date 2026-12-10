@@ -1,8 +1,8 @@
 import { gs, GlideDateTime, GlideRecord } from '@servicenow/glide'
 import { RESTMessageV2 } from '@servicenow/glide/sn_ws'
-import { interpretCarrierResponse } from '../domain/fmcsa'
-import type { CarrierStatus } from '../domain/types'
-import { BOL, nowValue, text } from './records'
+import { interpretCarrierResponse } from '../domain/fmcsa.ts'
+import type { CarrierStatus } from '../domain/types.ts'
+import { BOL, nowValue, text } from './records.ts'
 
 const CACHE_SECONDS = 15 * 60
 
